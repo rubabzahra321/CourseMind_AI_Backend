@@ -1,7 +1,12 @@
+
 import pino from 'pino';
 import { env } from './env.js';
 
-const usePrettyPrint = !env.isProduction && !env.isTest;
+// Never use pino-pretty on Vercel or in production.
+const usePrettyPrint =
+    !env.isProduction &&
+    !env.isTest &&
+    process.env.VERCEL !== '1';
 
 export const logger = pino({
     level: env.logLevel,
