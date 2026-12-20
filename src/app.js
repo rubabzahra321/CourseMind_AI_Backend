@@ -41,7 +41,7 @@ app.use(
 app.use(helmet());
 const allowedOrigins = [
     'http://localhost:5173',
-    'https://course-mind-ai-frontend.vercel.app/',
+    'https://course-mind-ai-frontend.vercel.app',
 ];
 
 app.use(
